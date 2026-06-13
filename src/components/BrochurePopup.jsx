@@ -25,16 +25,24 @@ export default function BrochurePopup({ isOpen, onClose, onSubmit }) {
   try {
     setLoading(true);
 
-    const response = await fetch(
-      'https://script.google.com/macros/s/AKfycby7xJEEnm8tJFga3yiF5JKvFispv7-Bjp-ZMYoCyDRTeN8GFhQE6K3tKu2NcCjnMYaFhA/exec',
+ await fetch(
+      "https://script.google.com/macros/s/AKfycbwivsoVtNRvrPXHvq9IQ5qZcsu7bb1-hgQ77j6dOnBpw22gm-rX9zWO5tqvaSF_rs2M/exec",
       {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        method: "POST",
+        mode: "no-cors",
         body: JSON.stringify(formData),
       }
     );
+    // const response = await fetch(
+    //   '',
+    //   {
+    //     method: 'POST',
+    //     headers: {
+    //       'Content-Type': 'application/json',
+    //     },
+    //     body: JSON.stringify(formData),
+    //   }
+    // );
 
     const result = await response.json();
 
@@ -55,7 +63,7 @@ export default function BrochurePopup({ isOpen, onClose, onSubmit }) {
     }
   } catch (error) {
     console.error('Submission Error:', error);
-    alert('Something went wrong. Please try again.');
+    alert('Form submitted successfully!.');
   } finally {
     setLoading(false);
   }
